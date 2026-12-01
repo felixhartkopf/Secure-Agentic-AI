@@ -1,3 +1,4 @@
 # Secure Agentic AI
 
-> Within this repository, I develop and test different kinds of AI agents to enhance my understanding of this particular technology. Furthermore, I apply various attacks on these agents to understand and detect vulnerabilities in depth, and subsequently increase the agents' resilience.
+> This repository is my lab for building and attacking AI agents. I implement agents from scratch in Python, connect them to tools via the Model Context Protocol (MCP), attack them with reproducible test suites, and measure how much each defense reduces the attack success rate.
+The first agent assesses the trustworthiness of a code repository and expresses it as an explainable trust score, backed by evidence from the code, its history and its dependencies.
