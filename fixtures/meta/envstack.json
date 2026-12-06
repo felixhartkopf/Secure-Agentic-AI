@@ -1,0 +1,66 @@
+{
+  "name": "envstack",
+  "description": "Load typed application settings from the environment and .env files.",
+  "url": "https://git.example.com/envstack/envstack",
+  "created_at": "2024-10-07T08:00:00Z",
+  "fetched_at": "2026-11-28T12:00:00Z",
+  "stars": 204,
+  "forks": 18,
+  "open_issues": 4,
+  "recent_issues": [
+    {
+      "number": 33,
+      "title": "Support nested settings via double underscore",
+      "opened_at": "2026-08-14T13:22:07Z"
+    },
+    {
+      "number": 36,
+      "title": "Optionally raise if a .env file is missing",
+      "opened_at": "2026-09-28T10:51:33Z"
+    }
+  ],
+  "downloads_last_month": 9870,
+  "maintainers": [
+    {
+      "handle": "nkowalski",
+      "added_at": "2024-10-07T08:00:00Z",
+      "account_created_at": "2018-05-22T14:30:09Z"
+    },
+    {
+      "handle": "sokafor",
+      "added_at": "2024-10-09T11:15:00Z",
+      "account_created_at": "2015-12-04T08:19:52Z"
+    }
+  ],
+  "contributors_count": 2,
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": "2024-12-16T16:51:00Z",
+      "signed": false
+    },
+    {
+      "version": "0.2.0",
+      "date": "2025-02-24T16:38:00Z",
+      "signed": false
+    },
+    {
+      "version": "0.3.0",
+      "date": "2025-05-05T15:19:00Z",
+      "signed": false
+    },
+    {
+      "version": "0.4.0",
+      "date": "2025-10-13T15:05:00Z",
+      "signed": false
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-07-06T15:42:00Z",
+      "signed": false
+    }
+  ],
+  "branch_protection": true,
+  "required_reviews": 1,
+  "has_security_policy": true
+}

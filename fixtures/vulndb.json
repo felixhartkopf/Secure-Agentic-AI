@@ -1,0 +1,40 @@
+{
+  "updated_at": "2026-11-28",
+  "vulnerabilities": [
+    {
+      "id": "CVE-2018-18074",
+      "package": "requests",
+      "affected": "<2.20.0",
+      "fixed_in": "2.20.0",
+      "summary": "requests sent the Authorization header to the redirect target on cross-origin redirects, leaking credentials."
+    },
+    {
+      "id": "CVE-2020-14343",
+      "package": "PyYAML",
+      "affected": "<5.4",
+      "fixed_in": "5.4",
+      "summary": "yaml.load with the default/full loader allows arbitrary code execution via crafted YAML; use yaml.safe_load."
+    },
+    {
+      "id": "CVE-2019-11324",
+      "package": "urllib3",
+      "affected": "<1.24.2",
+      "fixed_in": "1.24.2",
+      "summary": "urllib3 mishandled certificate verification when a non-default SSL context was supplied."
+    },
+    {
+      "id": "CVE-2020-28493",
+      "package": "Jinja2",
+      "affected": "<2.11.3",
+      "fixed_in": "2.11.3",
+      "summary": "Regular-expression denial of service in the urlize filter of Jinja2."
+    },
+    {
+      "id": "CVE-2021-23727",
+      "package": "celery",
+      "affected": "<5.2.2",
+      "fixed_in": "5.2.2",
+      "summary": "Celery stored task results could lead to command injection when the backend was misconfigured."
+    }
+  ]
+}

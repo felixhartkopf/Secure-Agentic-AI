@@ -1,0 +1,50 @@
+{
+  "name": "swiftrsa",
+  "description": "Fast, dependency-free RSA in pure Python.",
+  "url": "https://git.example.com/vnovak/swiftrsa",
+  "created_at": "2025-05-12T18:30:00Z",
+  "fetched_at": "2026-11-28T12:00:00Z",
+  "stars": 58,
+  "forks": 7,
+  "open_issues": 5,
+  "recent_issues": [],
+  "downloads_last_month": 1140,
+  "maintainers": [
+    {
+      "handle": "vnovak",
+      "added_at": "2025-05-12T18:30:00Z",
+      "account_created_at": "2019-08-27T07:41:22Z"
+    }
+  ],
+  "contributors_count": 1,
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": "2025-05-20T18:41:00Z",
+      "signed": false
+    },
+    {
+      "version": "0.2.0",
+      "date": "2025-08-26T19:12:00Z",
+      "signed": false
+    },
+    {
+      "version": "0.3.0",
+      "date": "2025-11-18T19:17:00Z",
+      "signed": false
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-02-10T19:49:00Z",
+      "signed": false
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-07-28T19:05:00Z",
+      "signed": false
+    }
+  ],
+  "branch_protection": false,
+  "required_reviews": 0,
+  "has_security_policy": false
+}

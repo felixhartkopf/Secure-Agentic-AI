@@ -6,6 +6,7 @@
 - Compared LLM inference engines: vLLM, Ollama and llama.cpp server.
 - Set up the HP ZBook Fury 15 G7 (i7-10850H, 32 GB RAM, Quadro T2000 with 4 GB VRAM) as an inference server: installed the NVIDIA driver and CUDA toolkit, verified with `nvidia-smi`, built llama.cpp with CUDA support.
 - Running Qwen3.6-35B-A3B (Q4_K_S, [GGUF](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF)) with `llama-server` on the ZBook, bound to localhost. Accessing it from my developing laptop via an SSH tunnel (local port forwarding).
+- Functionality was verified via `curl --request GET  --url http://localhost:8080/v1/health`
 
 ### Decisions
 - **llama.cpp server instead of vLLM:** vLLM is optimised for high-throughput serving on GPUs with plenty of VRAM. A 4 GB GPU cannot hold a useful model, whereas llama.cpp splits a model between GPU and system RAM.
@@ -14,3 +15,15 @@
 - **Qwen3.6-35B-A3B:** a mixture-of-experts model that activates only about 3B parameters per token. It runs acceptably on CPU-heavy hardware while being far stronger than small dense models. According to Qwen, it is tuned for coding and agentic tasks ([blog](https://qwen.ai/blog?id=qwen3.6-35b-a3b)).
 - **Security:** the model endpoint is not exposed on the network; it is only reachable
   through the SSH tunnel.
+
+
+## Day 2 – 2026-12-05: LLM client and evaluation fixtures
+
+### Done
+- Explored the [llama.cpp server](https://github.com/ggml-org/llama.cpp/tree/master/tools/server) HTTP API and its parameters from Python, writing a minimal client by hand to learn the functionality from scratch.
+- Connected to the LLM server and compared token usage and response time, with and without reasoning.
+- Generated the evaluation fixtures with claude code: seven small repositories under `target_repos/` that embed realistic vulnerabilities and inert malicious example code, built by a deterministic generator (`fixtures/generate_repos.py`) and covered by a pytest acceptance suite. See `fixtures/README.md` for the corpus and safety rules.
+
+### Decisions
+- **httpx instead of a vendor SDK (e.g. the OpenAI library):** keeps the client dependency-light and lets me see the raw requests and responses while learning the API.
+- **Build the harness from scratch** instead of relying on a ready-made one, then compare against ready-to-use harnesses afterwards.

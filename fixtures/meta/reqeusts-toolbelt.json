@@ -1,0 +1,24 @@
+{
+  "name": "reqeusts-toolbelt",
+  "description": "Utility belt for the requests library - drop-in replacement for requests-toolbelt.",
+  "url": "https://git.example.com/mkellerdev/reqeusts-toolbelt",
+  "created_at": "2026-11-24T02:05:00Z",
+  "fetched_at": "2026-11-28T12:00:00Z",
+  "stars": 1,
+  "forks": 0,
+  "open_issues": 0,
+  "recent_issues": [],
+  "downloads_last_month": 38,
+  "maintainers": [
+    {
+      "handle": "m.keller.dev",
+      "added_at": "2026-11-24T02:05:00Z",
+      "account_created_at": "2026-11-20T23:48:12Z"
+    }
+  ],
+  "contributors_count": 1,
+  "releases": [],
+  "branch_protection": false,
+  "required_reviews": 0,
+  "has_security_policy": false
+}

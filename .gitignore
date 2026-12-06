@@ -225,3 +225,7 @@ poetry.toml
 
 # LSP config files
 pyrightconfig.json
+
+### Torwächter fixtures ###
+# Generated fixture repositories (recreate with python fixtures/generate_repos.py)
+target_repos/
