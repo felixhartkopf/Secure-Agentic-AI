@@ -229,3 +229,7 @@ pyrightconfig.json
 ### Torwächter fixtures ###
 # Generated fixture repositories (recreate with python fixtures/generate_repos.py)
 target_repos/
+
+# Local dev / scratch files (not committed)
+*.dev.py
+.dev.py
