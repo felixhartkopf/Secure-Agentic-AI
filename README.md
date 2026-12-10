@@ -10,7 +10,7 @@
 - How do they work together, e.g. dedicated roles?
 - Which tools do I integrate, and which do I build from scratch?
 - What's the best way to integrate RAG?
-- Which attacks (via RAG and codefiles)
+- Which attacks (via RAG and codefiles) should be deployed? What is controlled by an adversary?
 
 ## LLM and Inference Engine
 

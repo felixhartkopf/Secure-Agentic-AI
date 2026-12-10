@@ -38,3 +38,27 @@
 
 ### Notes
 - Tool descriptions are just text in the prompt, so they are themselves an attack surface — a malicious repo could try to steer them. Worth keeping in mind as I add the next tools.
+
+
+## Day 4 – 2026-12-08: OpenCode and first analysis functions
+
+### Done
+- Installed OpenCode as a ready-to-use harness and configured Qwen3.6 as a locally available model.
+- Played around with OpenCode and defined some agents, e.g. one that reviews each of my commits to this project for issues and sensitive information.
+- Started to add some functions (read_file, search_code) the agent can use to evaluate a repository.
+- Requested access to and downloaded the Backstabber's Knife Collection dataset.
+
+### Decisions
+- OpenCode as a ready-to-use harness.
+
+
+## Day 5 – 2026-12-10: Analysis tools and sandbox architecture
+
+### Done
+- Implemented, with Claude, more Python functions that the agent can access as tools during the analysis (find_references, git_log, git_blame, git_diff, get_repo_meta, check_dependencies, get_file_hash, get_file_metadata).
+- Implemented wrappers through which the agent can execute ready-to-use tools (Semgrep, strings, VirusTotal, FLOSS, capa, YARA).
+- Planned the final architecture, i.e., where the real-world repositories should be cloned, how the agent will access them, etc.
+
+### Decisions
+- Functions (get_file_metadata, git_diff, git_blame, git_log, etc.) and tools to execute (strings, VirusTotal, FLOSS, capa, YARA).
+- Microsandbox is used to clone the repository being examined locally. Microsandbox provides hardware-level isolation (microVMs) and already comes with an agentic interface, which allows the agent to create a sandbox as a tool: **Agent → Python Tool → Microsandbox SDK → Isolated MicroVM → Git Clone → Agent analyses the repo leveraging the other tools → Redacted JSON Results → Sandbox Cleanup → AI Agent → Security Report**
