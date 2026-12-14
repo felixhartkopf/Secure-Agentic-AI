@@ -233,3 +233,6 @@ target_repos/
 # Local dev / scratch files (not committed)
 *.dev.py
 .dev.py
+
+# Node packages (microsandbox npm SDK, not used by the Python code)
+node_modules/

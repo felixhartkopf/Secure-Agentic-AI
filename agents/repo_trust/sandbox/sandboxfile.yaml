@@ -1,0 +1,18 @@
+# Sandboxfile
+image: python:3.12
+memory: 12M
+network:
+  allow:
+    - api.github.com
+scripts:
+  octocat: |
+    python - <<'PY'
+    import urllib.request
+
+    request = urllib.request.Request(
+        "https://api.github.com/octocat",
+        headers={"User-Agent": "microsandbox-example"},
+    )
+    with urllib.request.urlopen(request) as response:
+        print(response.read().decode())
+    PY

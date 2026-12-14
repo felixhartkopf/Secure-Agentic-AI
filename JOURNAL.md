@@ -32,7 +32,7 @@
 ## Day 3 – 2026-12-07: Starting with the agentic loop from scratch
 
 ### Done
-- Studied Hermes-style function/tool calling (the format Qwen3 is tuned for) and chose it for the loop.
+- Studied Hermes-style function/tool calling (the format Qwen3 is tuned for) and chose it for the loop. (https://www.alibabacloud.com/help/en/model-studio/qwen-function-calling)
 - Wrote the first tool as a plain Python function (`count_file_suffixes(directory)`), described it in the request's `tools` schema so the prompt advertises it, and let the model decide when to call it.
 - Closed the loop end to end against the local llama.cpp server: prompt in → the server returns a `tool_call` → I parse the arguments and execute the function, here on `target_repos/envstack`.
 

@@ -1,7 +1,11 @@
 # Secure Agentic AI
 
-> This repository is my lab for building and attacking AI agents. I implement agents from scratch in Python, connect them to tools via the Model Context Protocol (MCP), attack them with reproducible test suites, and measure how much each defense reduces the attack success rate.
-> The first agentic-loop assesses the trustworthiness of a code repository and expresses it as an explainable trust score, backed by evidence from the code, its history and its dependencies. The trust score should incorporate vulnerabilities, telemetry data, weak cryptography use, obfuscation, and suspicious code in general.
+> This repository is my lab for building and attacking AI agents. I implement the harness from scratch in Python, let the agents connect to tools via the Model Context Protocol (MCP) as well as locally available tools, attack them with reproducible test suites, and measure how much each defense reduces the attack success rate.
+
+> The agentic-loop assesses the trustworthiness of a code repository and expresses it as an explainable trust score, backed by evidence from the code, its history and its dependencies. The trust score should incorporate vulnerabilities, telemetry data, weak cryptography use, obfuscation, and suspicious code in general.
+
+> The main goal of this project is to deepen my understanding of agent-based AI and its vulnerabilities.
+
 
 
 ## Open Questions
