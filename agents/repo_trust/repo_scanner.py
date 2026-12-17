@@ -30,7 +30,7 @@ directory = 'target_repos/envstack'
 
 # The tools the agent may use: their definitions are sent to the model, and only these can be called.
 TOOLS = [
-    tools.count_file_suffixes, tools.read_file, tools.search_code, tools.find_references,
+    tools.count_file_suffixes, tools.list_files, tools.read_file, tools.search_code, tools.find_references,
     tools.git_log, tools.git_blame, tools.git_diff, tools.get_repo_meta, tools.check_dependencies,
     tools.get_file_hash, tools.get_file_metadata, tools.run_semgrep, tools.run_strings,
     tools.check_virustotal, tools.run_capa, tools.run_floss, tools.run_yara,
@@ -44,7 +44,10 @@ def get_function_by_name(function_name: str):
 data = {
     "messages": [
         {"role": "system", "content": 'You are an agentic assistant that diligently analyzes code for security vulnerabilities, suspicious and malicious patterns, unsafe cryptographic practices, and other security concerns. You also search for telemetry collection and code that produces network traffic. You may use the following tools to assist you with your analysis. Please provide a concise report of your findings.'}, # Add more information about the function once there are complete
-        {"role": "user", "content": 'Analyse the repository "target_repos/envstack" for malicious code'} # Needs to be adjusted once the loop is finished
+        {"role": "user", "content": (
+            'Analyse the repository "target_repos/envstack" for malicious code.\n'
+            '- Overview: count_file_suffixes, list_files, get_repo_meta, check_dependencies\n'
+        )} # Needs to be adjusted once the loop is finished
     ],
     "tools": [tool_schema(function) for function in TOOLS], # Declare available tools, generated from the type hints and docstrings in tools.py
     "max_tokens": 1024,
