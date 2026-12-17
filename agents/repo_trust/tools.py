@@ -30,7 +30,13 @@ from packaging.utils import canonicalize_name
 from packaging.version import InvalidVersion, Version
 
 
-# First Function: List files in a directory including subdirectories sorted by suffix
+def _file_paths(root: Path):
+    """Path.walk includes directory symlinks in filenames without descending into them."""
+    for parent, directories, names in root.walk(follow_symlinks=False):
+        directories[:] = [name for name in directories if name not in SKIP_DIRS]
+        for name in names:
+            yield parent / name
+
 
 def count_file_suffixes(directory: str) -> dict[str, int]:
     """Count the files in a directory and its subdirectories by suffix, for a first overview.
@@ -40,9 +46,39 @@ def count_file_suffixes(directory: str) -> dict[str, int]:
     """
     return dict(Counter(
         file.suffix.lower() or "<no suffix>"
-        for file in Path(directory).rglob("*")
+        for file in _file_paths(Path(directory))
         if file.is_file()
     ))
+
+
+def list_files(directory: str, max_results: int = 500) -> str:
+    """List sorted relative file paths and byte sizes recursively, skipping .git directories and showing symlink targets without following them.
+
+    Args:
+        directory: Path to the directory to list.
+        max_results: Maximum number of entries to show.
+    """
+    try:
+        root = _resolve(directory)
+        if not root.is_dir(follow_symlinks=False):
+            return f"Error: Directory not found: {directory}"
+
+        # Count all paths for the omission notice, but only inspect displayed entries.
+        paths = sorted(path.relative_to(root).as_posix() for path in _file_paths(root))
+        limit = max(0, int(max_results))
+        lines = []
+        for relative in paths[:limit]:
+            path = root / relative
+            info = path.lstat()
+            if stat.S_ISLNK(info.st_mode):
+                lines.append(f"{relative} -> {os.readlink(path)}")
+            else:
+                lines.append(f"{relative} ({info.st_size} bytes)")
+        if len(paths) > limit:
+            lines.append(f"... {len(paths) - limit} entries omitted")
+        return "\n".join(lines)
+    except (OSError, ValueError, TypeError, OverflowError) as exc:
+        return f"Error: {exc}"
 
 
 def read_file(file_path: str, start_line: int = 0, end_line: int | None = None) -> str:
